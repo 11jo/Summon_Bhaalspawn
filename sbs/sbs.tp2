@@ -30,8 +30,8 @@ ALWAYS
 // Convert tra files in UTF8 if EE and let them in ANSI if oBG
 
 	ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
-//  ACTION_DEFINE_ARRAY sbs_noconvert BEGIN END
 
+		ACTION_DEFINE_ARRAY sbs_noconvert BEGIN install END
 		ACTION_DEFINE_ARRAY sbs_reload BEGIN setup END
 
 			LAF HANDLE_CHARSETS
@@ -41,7 +41,7 @@ ALWAYS
 				tra_path = EVAL ~weidu_external/sbs/Languages/autotra~
 				out_path = EVAL ~weidu_external/sbs/Languages/autotra/UTF8~
 				iconv_path = ~sbs/Languages/autotra/iconv~
-				// noconvert_array = sbs_noconvert
+				noconvert_array = sbs_noconvert
 				reload_array = sbs_reload
 			END
 
@@ -70,8 +70,9 @@ LANGUAGE ~Francais~
          ~french~ 
          ~sbs/languages/french/setup.tra~ 
 
-LANGUAGE ~Schinese~
+LANGUAGE ~Simplified Chinese~
          ~schinese~
+		 ~sbs/languages/schinese/install.tra~
          ~sbs/languages/schinese/setup.tra~
 
 /* ================================================= *
